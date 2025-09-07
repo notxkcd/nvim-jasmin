@@ -10,8 +10,11 @@ vim.api.nvim_create_autocmd({'BufRead', 'BufNewFile'}, {
       return
     end
 
-    -- Check the first 10 lines for Jasmin keywords
-    for i = 1, 10 do
+    -- Get the number of lines to check from a global variable, default to 10
+    local lines_to_check = vim.g.jasmin_ftdetect_lines or 10
+
+    -- Check the first lines_to_check for Jasmin keywords
+    for i = 1, lines_to_check do
       local line = vim.api.nvim_buf_get_lines(0, i - 1, i, false)[1]
       if line and (line:match('^\s*\.class') or line:match('^\s*\.super') or line:match('^\s*\.method')) then
         vim.bo.filetype = 'jasmin'
