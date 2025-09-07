@@ -1,0 +1,9 @@
+# Vim/Neovim swap files
+*.swp
+*.swo
+
+# Vim/Neovim backup files
+*~
+
+# Vim/Neovim session files
+Session.vim
